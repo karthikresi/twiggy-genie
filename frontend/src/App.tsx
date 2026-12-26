@@ -7,7 +7,7 @@ type ChatMessage = {
   recommendations?: RestaurantRecommendation[];
   preview?: OrderPreview;
 };
-type Profile = { diet: string; allergens: string[]; city: string; budget?: number };
+type Profile = { diet: string; allergens: string[]; city: string; budget: number };
 type DishPreview = {
   id: string;
   name: string;
@@ -47,6 +47,7 @@ export default function App() {
     diet: "veg",
     allergens: [],
     city: "Bengaluru",
+    budget: 500,
   });
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -242,6 +243,22 @@ export default function App() {
             value={profile.city}
             onChange={(event) => setProfile({ ...profile, city: event.target.value })}
           />
+          {authMode !== "login" && (
+            <>
+              <label className="block text-sm font-semibold mb-2">Default budget (₹)</label>
+              <input
+                className="w-full rounded-xl border px-4 py-3 mb-4"
+                type="number"
+                min="0"
+                step="50"
+                required
+                value={profile.budget}
+                onChange={(event) =>
+                  setProfile({ ...profile, budget: event.currentTarget.valueAsNumber })
+                }
+              />
+            </>
+          )}
           <label className="block text-sm font-semibold mb-2">Diet</label>
           <select
             className="w-full rounded-xl border px-4 py-3 mb-4"

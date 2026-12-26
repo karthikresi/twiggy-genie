@@ -3,6 +3,9 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+DEFAULT_BUDGET = 500
+
+
 class Settings(BaseSettings):
     database_url: str = "sqlite:///./twiggy.db"
     dataset_dir: str = "."

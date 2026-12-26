@@ -88,7 +88,11 @@ def persist_state(token: str, state: ConversationState) -> None:
 
 
 def find_quantity(text: str) -> int | None:
-    match = re.search(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\b", text.lower())
+    match = re.search(
+        r"\b(?:make it|change (?:it|the quantity) to|set it to|add|order|buy|want|get me|give me|for)\s+"
+        r"(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\b",
+        text.lower(),
+    )
     if not match:
         return None
     words = {
@@ -488,6 +492,16 @@ async def _handle_message(
                     "recommendations": recommendations,
                 }
         if not recommendations:
+            if "dessert" in lowered and max_price is not None:
+                location = f" in {city}" if city else ""
+                return {
+                    "message": (
+                        f"I couldn't find a dessert{location} at or below ₹{max_price} "
+                        "that meets your diet and allergen preferences. Would you like me "
+                        "to raise the budget or search a nearby city?"
+                    ),
+                    "tool_calls": tool_calls,
+                }
             return {
                 "message": "I couldn't find dishes matching those constraints. Would you like to relax the budget or spice level?",
                 "tool_calls": tool_calls,

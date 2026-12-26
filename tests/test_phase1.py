@@ -59,6 +59,26 @@ def test_eval_token_creates_fresh_profile_and_works_for_profile():
     assert profile.json()["city"] == "Delhi"
 
 
+def test_eval_and_registration_profiles_default_budget_to_500():
+    evaluated = client.post(
+        "/api/eval/token",
+        json={"diet": "veg", "allergens": [], "city": "Bengaluru"},
+    )
+    assert evaluated.status_code == 200
+    assert evaluated.json()["user"]["budget"] == 500
+
+    registered = client.post(
+        "/api/auth/register",
+        json={
+            "email": "default-budget@example.com",
+            "password": "strong-pass-123",
+            "city": "Bengaluru",
+        },
+    )
+    assert registered.status_code == 200
+    assert registered.json()["user"]["budget"] == 500
+
+
 def test_eval_token_lazily_seeds_dataset_when_database_is_empty():
     db = SessionLocal()
     try:

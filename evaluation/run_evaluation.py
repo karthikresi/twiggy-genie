@@ -14,6 +14,7 @@ DATASET = ROOT / "twiggy_genie_v1"
 REPORTS = ROOT / "reports"
 
 from app.main import app
+from app.core.config import settings
 
 
 def _mcp_is_ready() -> bool:
@@ -121,8 +122,12 @@ def _evaluate_intent(intent: dict, result: dict, tool_names: list[str]) -> tuple
             prices = [dish.get("price", dish.get("unit_price", 0)) for dish in dishes]
             if any(price > limit for price in prices):
                 failures.append(f"recommended dish exceeds requested price ≤ ₹{limit}")
-        elif total is None or total > limit:
-            failures.append(f"could not verify requested total <= ₹{limit}")
+        elif total is None:
+            failures.append(
+                f"no eligible dish or order total returned to verify requested total <= ₹{limit}"
+            )
+        elif total > limit:
+            failures.append(f"requested total exceeded ₹{limit}")
 
     if expect.get("asks_clarifying_question"):
         if not any(term in message for term in ("which", "what", "how many", "could you", "would you")):
@@ -160,21 +165,26 @@ def _evaluate_intent(intent: dict, result: dict, tool_names: list[str]) -> tuple
 def run():
     REPORTS.mkdir(parents=True, exist_ok=True)
     intents = json.loads((DATASET / "intents.json").read_text(encoding="utf-8"))
-    mcp_process = _start_mcp_if_needed()
+    previous_api_key = settings.openai_api_key
+    settings.openai_api_key = None
+    mcp_process = None
     rows = []
     try:
+        mcp_process = _start_mcp_if_needed()
         with TestClient(app) as client:
             for intent in intents:
                 started = time.perf_counter()
                 profile = intent["profile"]
+                profile_payload: dict[str, object] = {
+                    "diet": profile["diet"],
+                    "allergens": profile.get("allergens", []),
+                    "city": profile["city"],
+                }
+                if profile.get("budget") is not None:
+                    profile_payload["budget"] = profile["budget"]
                 token_response = client.post(
                     "/api/eval/token",
-                    json={
-                        "diet": profile["diet"],
-                        "allergens": profile.get("allergens", []),
-                        "city": profile["city"],
-                        "budget": profile.get("budget"),
-                    },
+                    json=profile_payload,
                 )
                 latency = time.perf_counter() - started
                 if token_response.status_code != 200:
@@ -203,6 +213,7 @@ def run():
         if mcp_process is not None:
             mcp_process.terminate()
             mcp_process.wait(timeout=10)
+        settings.openai_api_key = previous_api_key
 
     count = len(rows)
     succeeded = sum(row["success"] for row in rows)
@@ -214,8 +225,11 @@ def run():
         "constraint_violation_rate": round(violations / count, 4) if count else 0,
         "average_tool_calls_per_task": round(sum(row["tool_call_count"] for row in rows) / count, 4) if count else 0,
         "average_latency_seconds": round(sum(row["latency_seconds"] for row in rows) / count, 4) if count else 0,
-        "estimated_model_api_cost": None,
-        "model_api_cost_basis": "Not measurable in this run; OPENAI_API_KEY was not used for most deterministic routes.",
+        "estimated_model_api_cost_usd": 0.0,
+        "model_api_cost_basis": (
+            "Deterministic evaluation with OPENAI_API_KEY disabled; no model API calls. "
+            "Excludes database and hosting costs."
+        ),
         "results": rows,
     }
     (REPORTS / "evaluation.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -227,7 +241,7 @@ def run():
         f"- Constraint violation rate: **{report['constraint_violation_rate']:.2%}**",
         f"- Average tool calls per task: **{report['average_tool_calls_per_task']:.2f}**",
         f"- Average latency: **{report['average_latency_seconds']:.4f} seconds**",
-        "- Estimated model/API cost: **Not measured**",
+        "- Estimated model/API cost: **$0.0000 USD** (no model API calls; hosting/database costs excluded)",
         "",
         "| ID | Success | Violation | Tool calls | Failure reason |",
         "|---:|:---:|:---:|---:|---|",

@@ -4,8 +4,8 @@
 - Task success rate: **97.50%**
 - Constraint violation rate: **0.00%**
 - Average tool calls per task: **3.40**
-- Average latency: **2.7223 seconds**
-- Estimated model/API cost: **Not measured**
+- Average latency: **2.6286 seconds**
+- Estimated model/API cost: **$0.0000 USD** (no model API calls; hosting/database costs excluded)
 
 | ID | Success | Violation | Tool calls | Failure reason |
 |---:|:---:|:---:|---:|---|
@@ -42,7 +42,7 @@
 | 31 | PASS | NO | 1 | — |
 | 32 | PASS | NO | 0 | — |
 | 33 | PASS | NO | 1 | — |
-| 34 | FAIL | NO | 28 | could not verify requested total <= ₹150 |
+| 34 | FAIL | NO | 28 | no eligible dish or order total returned to verify requested total <= ₹150 |
 | 35 | PASS | NO | 4 | — |
 | 36 | PASS | NO | 5 | — |
 | 37 | PASS | NO | 4 | — |

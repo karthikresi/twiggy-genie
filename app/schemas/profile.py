@@ -1,5 +1,7 @@
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.core.config import DEFAULT_BUDGET
+
 
 class AddressCreate(BaseModel):
     label: str = "Home"
@@ -29,7 +31,7 @@ class ProfileUpdate(BaseModel):
     diet: str | None = Field(default=None, pattern=r"^(veg|jain|eggetarian|nonveg)$")
     allergens: list[str] | None = None
     city: str | None = None
-    budget: float | None = Field(default=None, ge=0)
+    budget: float = Field(default=DEFAULT_BUDGET, ge=0)
 
 
 class ProfileOut(BaseModel):
@@ -39,5 +41,5 @@ class ProfileOut(BaseModel):
     diet: str
     allergens: list[str]
     city: str
-    budget: float | None = None
+    budget: float = DEFAULT_BUDGET
     addresses: list[AddressOut] = Field(default_factory=list)

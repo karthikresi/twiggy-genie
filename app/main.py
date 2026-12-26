@@ -3,13 +3,14 @@ import asyncio
 import os
 
 from fastapi import FastAPI
+from sqlalchemy import update
 
 from app.api import agent, auth, commerce, profile
+from app.core.config import DEFAULT_BUDGET, settings
 from app.db.database import SessionLocal, engine
 from app.db.database import Base
 from app.models import auth as auth_models
 from app.models import commerce as commerce_models
-from app.core.config import settings
 from app.services.order_simulator import advance_order_statuses
 from app.mcp.server import mcp
 
@@ -54,6 +55,12 @@ app.include_router(agent.router)
 # Create tables for clients that do not enter the lifespan; dataset rows are
 # seeded on the first database-backed request.
 Base.metadata.create_all(bind=engine)
+with engine.begin() as connection:
+    connection.execute(
+        update(auth_models.User)
+        .where(auth_models.User.budget.is_(None))
+        .values(budget=DEFAULT_BUDGET)
+    )
 
 
 @app.get("/health")

@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.core.config import DEFAULT_BUDGET
 from app.db.database import Base
 
 
@@ -16,7 +17,12 @@ class User(Base):
     diet: Mapped[str] = mapped_column(String(20), default="veg")
     allergens: Mapped[str] = mapped_column(Text, default="[]")
     city: Mapped[str] = mapped_column(String(80), default="")
-    budget: Mapped[float | None] = mapped_column(Float, nullable=True)
+    budget: Mapped[float] = mapped_column(
+        Float,
+        default=DEFAULT_BUDGET,
+        server_default=str(DEFAULT_BUDGET),
+        nullable=False,
+    )
 
     addresses: Mapped[list["Address"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     tokens: Mapped[list["AuthToken"]] = relationship(back_populates="user", cascade="all, delete-orphan")

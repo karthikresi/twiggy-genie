@@ -40,7 +40,7 @@ npm install
 npm run dev
 ```
 
-Preview the application at **http://127.0.0.1:5173**. The first screen lets you choose city, diet, and allergens; select **Start ordering** to create a fresh evaluation user and open chat. Search results display structured dish and restaurant details. Checkout shows an itemized order preview and waits for explicit confirmation. The supplied dataset does not include dish photos. Try:
+Preview the application at **http://127.0.0.1:5173**. The first screen lets you choose city, diet, allergens, and a default budget (₹500 initially); select **Start ordering** to create a fresh evaluation user and open chat. Search results display structured dish and restaurant details. Checkout shows an itemized order preview and waits for explicit confirmation. The supplied dataset does not include dish photos. Try:
 
 1. `Find spicy vegetarian food under ₹300`
 2. `Add two dosas`
@@ -109,7 +109,7 @@ Run all supplied intents through the actual chat API and MCP tools (the evaluato
 python evaluation\run_evaluation.py
 ```
 
-The generated honest per-intent results are in [`reports/evaluation.md`](./reports/evaluation.md) and [`reports/evaluation.json`](./reports/evaluation.json). Review failures as well as successes; results depend on the current agent implementation and do not claim model cost when it is not measured.
+The evaluation runner disables the optional LLM classifier to keep runs deterministic and report model API cost as **$0.0000 USD**; database and hosting costs are excluded. The generated per-intent results are in [`reports/evaluation.md`](./reports/evaluation.md) and [`reports/evaluation.json`]. Review failures as well as successes.
 
 ## Deploy on Vercel
 
@@ -126,9 +126,9 @@ The dataset is seeded with batched inserts on the first database-backed request,
 
 ## Current verification
 
-- Backend test suite: **20 passed** (`python -m pytest -q`).
+- Backend test suite: **23 passed** (`python -m pytest -q`).
 - Frontend production build: passed (`Set-Location frontend; npm run build`).
-- End-to-end evaluation: **40 intents**, **97.50% task success**, **0.00% constraint violations**, **3.40 average tool calls**, **2.7223s average latency**; estimated model/API cost was not measured. Intent 34 did not meet its requested total of ₹150.
+- End-to-end evaluation: **40 intents**, **97.50% task success**, **0.00% constraint violations**, **3.40 average tool calls**, **2.6286s average latency**, and **$0.0000 USD model API cost** (deterministic run; hosting/database costs excluded). Intent 34 is unfulfillable with the supplied catalog: Hyderabad has no vegetarian item at or below ₹150; Genie states the constraint and offers to raise the budget or search nearby.
 - Live MCP Streamable HTTP flow passed for all eight tools, including preview → confirmed placement → track → cancel; an invalid bearer token was rejected.
 - MCP tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
 - Order placement requires a user-owned, expiring preview confirmation ID; the server rejects replay and cart changes.
@@ -136,4 +136,4 @@ The dataset is seeded with batched inserts on the first database-backed request,
 
 The optional LLM intent classifier is configured with `OPENAI_API_KEY` and `OPENAI_MODEL`. Without a key, deterministic routing is used. No API key is required to run the local demo.
 
-Source code is published at [github.com/karthikresi/twiggy-genie](https://github.com/karthikresi/twiggy-genie). The application is verified locally but is **not yet deployed as a live hosted service**.
+Source code is published at [github.com/karthikresi/twiggy-genie](https://github.com/karthikresi/twiggy-genie). The live Vercel deployment is [twiggy-genie-red-eight.vercel.app](https://twiggy-genie-red-eight.vercel.app); `/health`, authenticated API requests, and an end-to-end chat search have been verified.

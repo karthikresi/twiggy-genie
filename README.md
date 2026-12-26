@@ -1,0 +1,126 @@
+# Twiggy Genie
+
+Twiggy Genie is a food-ordering backend, remote MCP server, and React chat app using the supplied restaurant, dish, and intent datasets.
+
+## Run locally (Windows PowerShell)
+
+Install backend dependencies once:
+
+```powershell
+Set-Location "D:\twiggy_genie_v1"
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env -ErrorAction SilentlyContinue
+```
+
+Run each service in its own terminal, all from the project directory:
+
+**Terminal 1 — Commerce API**
+
+```powershell
+Set-Location "D:\twiggy_genie_v1"
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+**Terminal 2 — MCP server**
+
+```powershell
+Set-Location "D:\twiggy_genie_v1"
+.\.venv\Scripts\Activate.ps1
+python -m app.mcp.server
+```
+
+**Terminal 3 — Web app**
+
+```powershell
+Set-Location "D:\twiggy_genie_v1\frontend"
+npm install
+npm run dev
+```
+
+Preview the application at **http://127.0.0.1:5173**. The first screen lets you choose city, diet, and allergens; select **Start ordering** to create a fresh evaluation user and open chat. Search results display structured dish and restaurant details. Checkout shows an itemized order preview and waits for explicit confirmation. The supplied dataset does not include dish photos. Try:
+
+1. `Find spicy vegetarian food under ₹300`
+2. `Add two dosas`
+3. `Make it three`
+4. `Checkout`
+5. Reply `Yes, place the order`
+
+The chat shows MCP tool calls and the cart panel updates after each turn. The order is not placed until the last explicit confirmation.
+
+Other useful URLs:
+
+- API docs: http://127.0.0.1:8000/docs
+- API health: http://127.0.0.1:8000/health
+- MCP Streamable HTTP endpoint: http://127.0.0.1:8001/mcp
+
+## Test bearer token
+
+The automated evaluation contract returns both `token` (required contract field) and `access_token` (OAuth-style compatibility field). The same token authenticates Commerce API and MCP requests.
+
+```powershell
+$body = @{
+  diet = "veg"
+  allergens = @("peanut")
+  city = "Bengaluru"
+  budget = 500
+} | ConvertTo-Json
+
+$result = Invoke-RestMethod -Method Post `
+  -Uri "http://127.0.0.1:8000/api/eval/token" `
+  -ContentType "application/json" -Body $body
+$token = $result.token
+$token
+```
+
+MCP Inspector configuration:
+
+```json
+{
+  "type": "streamable-http",
+  "url": "http://127.0.0.1:8001/mcp",
+  "headers": {
+    "Authorization": "Bearer <token>"
+  }
+}
+```
+
+## Dataset and implementation
+
+Seed data is in [`twiggy_genie_v1/`](./twiggy_genie_v1): 120 restaurants, 3,000 dishes, and 40 intents. The importer preserves IDs and reads JSON preferentially, falling back to CSV (including semicolon-separated allergens).
+
+Architecture and tradeoffs: [`ARCHITECTURE.md`](./ARCHITECTURE.md) and [`INTERVIEW_PREP.md`](./INTERVIEW_PREP.md).
+
+## Evaluation and tests
+
+Run backend tests:
+
+```powershell
+Set-Location "D:\twiggy_genie_v1"
+.\.venv\Scripts\Activate.ps1
+python -m pytest -q
+```
+
+Run all supplied intents through the actual chat API and MCP tools (the evaluator starts a local MCP server if one is not already listening):
+
+```powershell
+python evaluation\run_evaluation.py
+```
+
+The generated honest per-intent results are in [`reports/evaluation.md`](./reports/evaluation.md) and [`reports/evaluation.json`](./reports/evaluation.json). Review failures as well as successes; results depend on the current agent implementation and do not claim model cost when it is not measured.
+
+## Current verification
+
+- Backend test suite: **16 passed** (`python -m pytest -q`).
+- Frontend production build: passed (`Set-Location frontend; npm run build`).
+- End-to-end evaluation: **40 intents**, **97.50% task success**, **0.00% constraint violations**, **3.40 average tool calls**, **2.5381s average latency**; estimated model/API cost was not measured. Intent 34 did not meet its requested total of ₹150.
+- Live MCP Streamable HTTP flow passed for all eight tools, including preview → confirmed placement → track → cancel; an invalid bearer token was rejected.
+- MCP tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+- Order placement requires a user-owned, expiring preview confirmation ID; the server rejects replay and cart changes.
+- Order simulator advances `PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`; default step interval is 15 seconds and configurable with `ORDER_STATUS_INTERVAL_SECONDS`.
+
+The optional LLM intent classifier is configured with `OPENAI_API_KEY` and `OPENAI_MODEL`. Without a key, deterministic routing is used. No API key is required to run the local demo.
+
+This repository currently documents and verifies a local implementation; it is **not publicly hosted or deployed**. The project brief's public GitHub repository and live deployment requirement still need to be completed separately.

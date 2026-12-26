@@ -9,7 +9,6 @@ from app.db.database import SessionLocal, engine
 from app.db.database import Base
 from app.models import auth as auth_models
 from app.models import commerce as commerce_models
-from app.services.dataset_importer import import_dataset
 from app.core.config import settings
 from app.services.order_simulator import advance_order_statuses
 from app.mcp.server import mcp
@@ -28,12 +27,6 @@ async def _run_order_simulator():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with mcp.session_manager.run():
-        Base.metadata.create_all(bind=engine)
-        db = SessionLocal()
-        try:
-            import_dataset(db)
-        finally:
-            db.close()
         simulator = None
         if settings.order_simulator_enabled and not os.getenv("VERCEL"):
             simulator = asyncio.create_task(_run_order_simulator())
@@ -58,14 +51,9 @@ app.include_router(profile.router)
 app.include_router(commerce.router)
 app.include_router(agent.router)
 
-# Keep initialization deterministic for test clients that do not enter the
-# lifespan context. The lifespan repeats it safely through idempotent merges.
+# Create tables for clients that do not enter the lifespan; dataset rows are
+# seeded on the first database-backed request.
 Base.metadata.create_all(bind=engine)
-_startup_db = SessionLocal()
-try:
-    import_dataset(_startup_db)
-finally:
-    _startup_db.close()
 
 
 @app.get("/health")

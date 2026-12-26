@@ -122,6 +122,7 @@ The root [`vercel.json`](./vercel.json) defines a Vercel Services deployment wit
 5. Deploy and verify `/health`, `/api/eval/token`, and `/mcp` on the deployment domain.
 
 Vercel's filesystem is not persistent, so the app intentionally rejects SQLite when `VERCEL` is set. Order progression is advanced during order tracking requests rather than relying on a background worker that serverless functions cannot keep alive.
+The dataset is seeded with batched inserts on the first database-backed request, rather than delaying every serverless cold start with a full import.
 
 ## Current verification
 

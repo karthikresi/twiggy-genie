@@ -59,6 +59,29 @@ def test_eval_token_creates_fresh_profile_and_works_for_profile():
     assert profile.json()["city"] == "Delhi"
 
 
+def test_eval_token_lazily_seeds_dataset_when_database_is_empty():
+    db = SessionLocal()
+    try:
+        db.query(Dish).delete()
+        db.query(Restaurant).delete()
+        db.commit()
+    finally:
+        db.close()
+
+    response = client.post(
+        "/api/eval/token",
+        json={"diet": "veg", "allergens": [], "city": "Bengaluru"},
+    )
+    assert response.status_code == 200
+
+    db = SessionLocal()
+    try:
+        assert db.scalar(select(func.count()).select_from(Restaurant)) == 120
+        assert db.scalar(select(func.count()).select_from(Dish)) == 3000
+    finally:
+        db.close()
+
+
 def test_profile_update_and_address_are_user_scoped():
     first = client.post(
         "/api/eval/token",

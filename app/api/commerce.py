@@ -1,9 +1,7 @@
 import json
-
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-
 from app.api.dependencies import get_current_user, get_optional_current_user
 from app.db.database import get_db
 from app.models.auth import User

@@ -24,7 +24,10 @@ class MCPClient:
         self.token = token
         self.base_url = base_url or settings.mcp_server_url
         if self.base_url is None:
-            vercel_url = os.getenv("VERCEL_URL")
+            vercel_url = (
+                os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
+                or os.getenv("VERCEL_URL")
+            )
             self.base_url = (
                 f"https://{vercel_url}/mcp"
                 if vercel_url

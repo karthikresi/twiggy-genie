@@ -117,7 +117,7 @@ The root [`vercel.json`](./vercel.json) defines a Vercel Services deployment wit
 
 1. Import [the public GitHub repository](https://github.com/karthikresi/twiggy-genie) into Vercel with Services enabled.
 2. Provision a persistent PostgreSQL database (Neon is suitable) and set `DATABASE_URL` in the Vercel project environment variables. Use a PostgreSQL connection URL; never commit it or paste it into chat.
-3. Do not set `MCP_SERVER_URL` in Vercel: the agent derives the deployed `/mcp` URL from Vercel's `VERCEL_URL`. The existing local `.env.example` value is only for local MCP development.
+3. Leave `MCP_SERVER_URL` unset in Vercel: the agent uses `VERCEL_PROJECT_PRODUCTION_URL` so its internal MCP calls avoid protected per-deployment URLs. The server allows that exact production host while keeping DNS-rebinding protection enabled. The existing local `.env.example` value is only for local MCP development.
 4. Optionally set `OPENAI_API_KEY` and `OPENAI_MODEL` to enable LLM intent classification. Without them, deterministic routing is used.
 5. Deploy and verify `/health`, `/api/eval/token`, and `/mcp` on the deployment domain.
 
@@ -126,7 +126,7 @@ The dataset is seeded with batched inserts on the first database-backed request,
 
 ## Current verification
 
-- Backend test suite: **17 passed** (`python -m pytest -q`).
+- Backend test suite: **20 passed** (`python -m pytest -q`).
 - Frontend production build: passed (`Set-Location frontend; npm run build`).
 - End-to-end evaluation: **40 intents**, **97.50% task success**, **0.00% constraint violations**, **3.40 average tool calls**, **2.7223s average latency**; estimated model/API cost was not measured. Intent 34 did not meet its requested total of ₹150.
 - Live MCP Streamable HTTP flow passed for all eight tools, including preview → confirmed placement → track → cancel; an invalid bearer token was rejected.

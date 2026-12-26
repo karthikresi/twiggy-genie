@@ -1,7 +1,9 @@
 import json
+import os
 from datetime import datetime, timezone
 
 from mcp.server.fastmcp import Context, FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -21,6 +23,24 @@ from app.services.commerce import (
 from app.services.order_simulator import advance_order_statuses
 
 
+def _transport_security_settings() -> TransportSecuritySettings:
+    allowed_hosts = ["127.0.0.1:*", "localhost:*", "[::1]:*"]
+    allowed_origins = [
+        "http://127.0.0.1:*",
+        "http://localhost:*",
+        "http://[::1]:*",
+    ]
+    production_host = os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
+    if production_host:
+        allowed_hosts.append(production_host)
+        allowed_origins.append(f"https://{production_host}")
+    return TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=allowed_hosts,
+        allowed_origins=allowed_origins,
+    )
+
+
 mcp = FastMCP(
     "Twiggy Genie MCP",
     instructions="Authenticated commerce tools for restaurant discovery, cart management, and order placement.",
@@ -28,6 +48,7 @@ mcp = FastMCP(
     port=8001,
     streamable_http_path="/mcp",
     stateless_http=True,
+    transport_security=_transport_security_settings(),
 )
 
 

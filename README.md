@@ -123,4 +123,4 @@ The generated honest per-intent results are in [`reports/evaluation.md`](./repor
 
 The optional LLM intent classifier is configured with `OPENAI_API_KEY` and `OPENAI_MODEL`. Without a key, deterministic routing is used. No API key is required to run the local demo.
 
-This repository currently documents and verifies a local implementation; it is **not publicly hosted or deployed**. The project brief's public GitHub repository and live deployment requirement still need to be completed separately.
+Source code is published at [github.com/karthikresi/twiggy-genie](https://github.com/karthikresi/twiggy-genie). The application is verified locally but is **not yet deployed as a live hosted service**.

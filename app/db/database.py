@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+import os
 
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
@@ -12,9 +13,19 @@ class Base(DeclarativeBase):
 
 connect_args = {"check_same_thread": False} if settings.database_url.startswith("sqlite") else {}
 database_url = settings.database_url
+if (
+    os.getenv("VERCEL")
+    and os.getenv("VERCEL_ENV") != "development"
+    and database_url.startswith("sqlite")
+):
+    raise RuntimeError("Set DATABASE_URL to a persistent PostgreSQL database in Vercel.")
 if database_url.startswith("sqlite:///") and not database_url.startswith("sqlite:////"):
     relative_name = database_url.removeprefix("sqlite:///")
     database_url = f"sqlite:///{(settings.project_root / relative_name).as_posix()}"
+elif database_url.startswith("postgres://"):
+    database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+elif database_url.startswith("postgresql://"):
+    database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
 engine = create_engine(database_url, connect_args=connect_args)
 
 if settings.database_url.startswith("sqlite"):

@@ -1,9 +1,13 @@
 import re
 import json
 import logging
+import os
 
 from app.core.config import settings
 from app.agent.mcp_client import MCPClient, MCPToolError
+from app.core.security import hash_token
+from app.db.database import SessionLocal
+from app.models.auth import AgentConversationState
 
 
 class ConversationState:
@@ -49,7 +53,38 @@ async def classify_intent(text: str) -> dict | None:
 
 
 def state_for(token: str) -> ConversationState:
-    return states.setdefault(token, ConversationState())
+    token_hash = hash_token(token)
+    if not os.getenv("VERCEL") and token_hash in states:
+        return states[token_hash]
+    db = SessionLocal()
+    try:
+        stored = db.get(AgentConversationState, token_hash)
+        state = ConversationState()
+        if stored:
+            state.last_dish_id = stored.last_dish_id
+            state.last_restaurant_id = stored.last_restaurant_id
+            state.pending_confirmation_id = stored.pending_confirmation_id
+        if not os.getenv("VERCEL"):
+            states[token_hash] = state
+        return state
+    finally:
+        db.close()
+
+
+def persist_state(token: str, state: ConversationState) -> None:
+    token_hash = hash_token(token)
+    db = SessionLocal()
+    try:
+        stored = db.get(AgentConversationState, token_hash)
+        if stored is None:
+            stored = AgentConversationState(token_hash=token_hash)
+            db.add(stored)
+        stored.last_dish_id = state.last_dish_id
+        stored.last_restaurant_id = state.last_restaurant_id
+        stored.pending_confirmation_id = state.pending_confirmation_id
+        db.commit()
+    finally:
+        db.close()
 
 
 def find_quantity(text: str) -> int | None:
@@ -73,8 +108,20 @@ def find_quantity(text: str) -> int | None:
 
 
 async def handle_message(token: str, text: str, profile: dict | None = None) -> dict:
-    client = MCPClient(token)
     state = state_for(token)
+    try:
+        return await _handle_message(token, text, profile, state)
+    finally:
+        persist_state(token, state)
+
+
+async def _handle_message(
+    token: str,
+    text: str,
+    profile: dict | None,
+    state: ConversationState,
+) -> dict:
+    client = MCPClient(token)
     lowered = text.lower().strip()
     tool_calls = []
     classification = await classify_intent(text)

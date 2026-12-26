@@ -160,3 +160,24 @@ def test_bearer_tokens_are_not_stored_as_plaintext():
         assert len(record.token_hash) == 64
     finally:
         db.close()
+
+
+def test_agent_conversation_state_survives_process_cache_reset():
+    from app.agent.service import persist_state, state_for, states
+    from app.core.security import hash_token
+
+    token = client.post(
+        "/api/eval/token",
+        json={"diet": "veg", "allergens": [], "city": "Bengaluru"},
+    ).json()["token"]
+    state = state_for(token)
+    state.last_dish_id = "D0001"
+    state.last_restaurant_id = "R001"
+    state.pending_confirmation_id = "pending-confirmation"
+    persist_state(token, state)
+
+    states.pop(hash_token(token))
+    restored = state_for(token)
+    assert restored.last_dish_id == "D0001"
+    assert restored.last_restaurant_id == "R001"
+    assert restored.pending_confirmation_id == "pending-confirmation"

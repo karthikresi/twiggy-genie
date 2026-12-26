@@ -18,6 +18,7 @@ from app.services.commerce import (
     place_confirmed_order,
     validate_dish_for_user,
 )
+from app.services.order_simulator import advance_order_statuses
 
 
 mcp = FastMCP(
@@ -307,6 +308,8 @@ def track_order(order_id: str, ctx: Context | None = None) -> dict:
             return {"error": "Order not found"}
         if order.user_id != user.id:
             raise ValueError("Order belongs to another user")
+        advance_order_statuses(db)
+        db.refresh(order)
         items = db.scalars(select(OrderItem).where(OrderItem.order_id == order.id)).all()
         return {
             "id": order.id,

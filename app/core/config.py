@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     order_simulator_enabled: bool = True
     openai_api_key: str | None = None
     openai_model: str = "gpt-4o-mini"
-    mcp_server_url: str = "http://127.0.0.1:8001/mcp"
+    mcp_server_url: str | None = None
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

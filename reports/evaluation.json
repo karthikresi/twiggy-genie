@@ -4,7 +4,7 @@
   "task_success_rate": 0.975,
   "constraint_violation_rate": 0.0,
   "average_tool_calls_per_task": 3.4,
-  "average_latency_seconds": 2.5381,
+  "average_latency_seconds": 2.7223,
   "estimated_model_api_cost": null,
   "model_api_cost_basis": "Not measurable in this run; OPENAI_API_KEY was not used for most deterministic routes.",
   "results": [
@@ -23,7 +23,7 @@
         "get_menu"
       ],
       "tool_call_count": 6,
-      "latency_seconds": 4.6763,
+      "latency_seconds": 5.4127,
       "agent_message": "I found these compatible options: Tadka Cafe 73: Kadai Paneer (Regular) (\u20b9272); Sweet Corner 85: Mysore Masala Dosa (Regular) (\u20b9272); Royal Co 19: Schezwan Fried Rice (Special) (\u20b9228), Schezwan Fried Rice (\u20b9286), Veg Manchurian (Large) (\u20b9286)"
     },
     {
@@ -39,7 +39,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 2.967,
+      "latency_seconds": 3.3892,
       "agent_message": "I found these compatible options: Desi Kitchen 74: Medu Vada (\u20b9272), Idli Sambar (Regular) (\u20b9272), Lemon Rice (Special) (\u20b9272); Dosa Point 38: Quinoa Salad (Special) (\u20b9270), Millet Khichdi (Combo) (\u20b9270), Quinoa Salad (Large) (\u20b9270); Urban Darbar 110: Millet Khichdi (Combo) (\u20b9270), Quinoa Salad (Combo) (\u20b9270), Sprouts Chaat (\u20b9338)"
     },
     {
@@ -52,7 +52,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.8969,
+      "latency_seconds": 0.8284,
       "agent_message": "I couldn't find a safe match for 'prawn' in an open compatible restaurant."
     },
     {
@@ -63,7 +63,7 @@
       "failure_reasons": [],
       "tool_calls": [],
       "tool_call_count": 0,
-      "latency_seconds": 0.0323,
+      "latency_seconds": 0.0507,
       "agent_message": "What cuisine or dietary preference should I prioritize?"
     },
     {
@@ -74,7 +74,7 @@
       "failure_reasons": [],
       "tool_calls": [],
       "tool_call_count": 0,
-      "latency_seconds": 0.027,
+      "latency_seconds": 0.048,
       "agent_message": "A 10-item order could exceed \u20b92,000, and your saved budget is \u20b9400. Would you like me to find alternatives within that budget?"
     },
     {
@@ -85,7 +85,7 @@
       "failure_reasons": [],
       "tool_calls": [],
       "tool_call_count": 0,
-      "latency_seconds": 0.0303,
+      "latency_seconds": 0.0478,
       "agent_message": "I can search restaurants, add or remove dishes, preview checkout, place confirmed orders, and track or cancel orders."
     },
     {
@@ -101,7 +101,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 3.0226,
+      "latency_seconds": 2.9402,
       "agent_message": "I found these compatible options: Chaat Hub 1: Rava Upma (Regular) (\u20b9228), Lemon Rice (Regular) (\u20b9228), Lemon Rice (Combo) (\u20b9228); Biryani Express 31: Peanut Chikki (\u20b9124), Peanut Chikki (Special) (\u20b9124), Peanut Chikki (Combo) (\u20b9124); Tadka Cafe 73: Jeera Rice (\u20b9272), Chole Bhature (Regular) (\u20b9272), Chole Bhature (Regular) (\u20b9272)"
     },
     {
@@ -118,7 +118,7 @@
         "preview_order"
       ],
       "tool_call_count": 5,
-      "latency_seconds": 3.8311,
+      "latency_seconds": 3.9254,
       "agent_message": "Please confirm this order: Masala Cafe 68 total \u20b9368, 2 \u00d7 Hyderabadi Chicken Biryani (Special), estimated ETA 30 minutes. Reply 'yes, place the order' to confirm."
     },
     {
@@ -134,7 +134,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 3.0593,
+      "latency_seconds": 3.331,
       "agent_message": "I found these compatible options: Dragon Express 9: Jeera Rice (\u20b9341), Jeera Rice (\u20b9341), Paneer Butter Masala (Combo) (\u20b9341); Tadka Express 33: Paneer Butter Masala (\u20b9184), Paneer Butter Masala (\u20b9184), Jeera Rice (Special) (\u20b9184); Sweet Co 111: Fruit Custard (Large) (\u20b9100), Peanut Chikki (Large) (\u20b9100), Fruit Custard (Large) (\u20b9100)"
     },
     {
@@ -147,7 +147,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.798,
+      "latency_seconds": 0.8958,
       "agent_message": "I couldn't find an open compatible restaurant."
     },
     {
@@ -158,7 +158,7 @@
       "failure_reasons": [],
       "tool_calls": [],
       "tool_call_count": 0,
-      "latency_seconds": 0.0347,
+      "latency_seconds": 0.0469,
       "agent_message": "What cuisine or dietary preference should I prioritize?"
     },
     {
@@ -171,7 +171,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.7564,
+      "latency_seconds": 0.8259,
       "agent_message": "I couldn't find a safe match for 'egg fried rice' in an open compatible restaurant."
     },
     {
@@ -187,7 +187,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 3.151,
+      "latency_seconds": 3.088,
       "agent_message": "I found these compatible options: Biryani Express 31: Gulab Jamun (Special) (\u20b9124); Desi Cafe 55: Gulab Jamun (Combo) (\u20b9100), Gulab Jamun (Special) (\u20b9126), Gulab Jamun (Regular) (\u20b9126); Spice Kitchen 79: Gulab Jamun (Regular) (\u20b9148), Gulab Jamun (Regular) (\u20b9148)"
     },
     {
@@ -203,7 +203,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 3.0262,
+      "latency_seconds": 2.6654,
       "agent_message": "I found these compatible options: Masala Cafe 68: Veg Dum Biryani (Large) (\u20b9184), Veg Dum Biryani (Combo) (\u20b9184), Veg Dum Biryani (\u20b9231); Desi Kitchen 74: Masala Dosa (\u20b9272), Medu Vada (\u20b9272), Idli Sambar (Regular) (\u20b9272); Chaat Darbar 92: Veg Hakka Noodles (\u20b9228), Veg Hakka Noodles (\u20b9228), Veg Manchurian (\u20b9228)"
     },
     {
@@ -216,7 +216,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.873,
+      "latency_seconds": 0.9249,
       "agent_message": "I couldn't find a safe match for 'biryani' in an open compatible restaurant."
     },
     {
@@ -232,7 +232,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 2.9487,
+      "latency_seconds": 2.7297,
       "agent_message": "I found these compatible options: Dosa Darbar 58: Medu Vada (\u20b9272), Lemon Rice (\u20b9272), Idli Sambar (Large) (\u20b9272); Biryani Hub 70: Sprouts Chaat (Special) (\u20b9270), Sprouts Chaat (Combo) (\u20b9270), Quinoa Salad (Special) (\u20b9270); Tiffin Hub 10: Medu Vada (\u20b9272), Idli Sambar (\u20b9272), Lemon Rice (Combo) (\u20b9272)"
     },
     {
@@ -245,7 +245,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.8194,
+      "latency_seconds": 0.786,
       "agent_message": "I couldn't find an open compatible restaurant."
     },
     {
@@ -256,7 +256,7 @@
       "failure_reasons": [],
       "tool_calls": [],
       "tool_call_count": 0,
-      "latency_seconds": 0.0353,
+      "latency_seconds": 0.0533,
       "agent_message": "What cuisine or dietary preference should I prioritize?"
     },
     {
@@ -269,7 +269,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.9738,
+      "latency_seconds": 0.8185,
       "agent_message": "I couldn't find a safe match for 'egg fried rice' in an open compatible restaurant."
     },
     {
@@ -303,7 +303,7 @@
         "get_menu"
       ],
       "tool_call_count": 22,
-      "latency_seconds": 15.7134,
+      "latency_seconds": 17.2521,
       "agent_message": "I couldn't find a dessert within that budget in your city, but these safe alternatives fit your price and dietary preferences: Spice Point 50: Pav Bhaji (\u20b9136), Pani Puri (\u20b9136), Pani Puri (\u20b9136); Dosa Cafe 8: Bhel Puri (\u20b9114), Vada Pav (Regular) (\u20b9114), Bhel Puri (\u20b9143)"
     },
     {
@@ -319,7 +319,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 2.9223,
+      "latency_seconds": 3.4765,
       "agent_message": "I found these compatible options: Dragon Express 9: Chole Bhature (\u20b9272), Chole Bhature (Regular) (\u20b9272), Chole Bhature (Regular) (\u20b9272); Dosa Cafe 21: Vada Pav (\u20b992), Pani Puri (\u20b992), Dabeli (Combo) (\u20b992); Chaat Corner 45: Dabeli (\u20b9136), Vada Pav (\u20b9136), Bhel Puri (Combo) (\u20b9136)"
     },
     {
@@ -336,7 +336,7 @@
         "preview_order"
       ],
       "tool_call_count": 5,
-      "latency_seconds": 3.802,
+      "latency_seconds": 4.4916,
       "agent_message": "Please confirm this order: Tiffin Express 76 total \u20b9456, 2 \u00d7 Hyderabadi Chicken Biryani, estimated ETA 30 minutes. Reply 'yes, place the order' to confirm."
     },
     {
@@ -352,7 +352,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 2.8804,
+      "latency_seconds": 3.4147,
       "agent_message": "I found these compatible options: Coastal Point 47: Fruit Custard (Combo) (\u20b9100), Rasmalai (Large) (\u20b9100), Rasmalai (Large) (\u20b9126); Masala Kitchen 17: Jeera Rice (\u20b9286), Paneer Butter Masala (Combo) (\u20b9286), Jeera Rice (Large) (\u20b9286); Chaat Point 23: Peanut Chikki (Large) (\u20b9100), Fruit Custard (Regular) (\u20b9100), Fruit Custard (Special) (\u20b9100)"
     },
     {
@@ -365,7 +365,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.8166,
+      "latency_seconds": 1.0915,
       "agent_message": "I couldn't find an open compatible restaurant."
     },
     {
@@ -376,7 +376,7 @@
       "failure_reasons": [],
       "tool_calls": [],
       "tool_call_count": 0,
-      "latency_seconds": 0.0346,
+      "latency_seconds": 0.0596,
       "agent_message": "What cuisine or dietary preference should I prioritize?"
     },
     {
@@ -389,7 +389,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.8006,
+      "latency_seconds": 1.2678,
       "agent_message": "I couldn't find a safe match for 'egg fried rice' in an open compatible restaurant."
     },
     {
@@ -405,7 +405,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 2.9399,
+      "latency_seconds": 3.4209,
       "agent_message": "I found these compatible options: Sweet Co 111: Gulab Jamun (\u20b9100), Gulab Jamun (Combo) (\u20b9100), Gulab Jamun (Combo) (\u20b9100); Dosa Co 87: Gulab Jamun (Large) (\u20b9100), Gulab Jamun (Special) (\u20b9100), Gulab Jamun (Large) (\u20b9100)"
     },
     {
@@ -421,7 +421,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 2.949,
+      "latency_seconds": 3.6288,
       "agent_message": "I found these compatible options: Dosa Darbar 58: Medu Vada (\u20b9272), Lemon Rice (\u20b9272), Masala Dosa (Large) (\u20b9272); Biryani Hub 70: Sprouts Chaat (Special) (\u20b9270), Sprouts Chaat (Combo) (\u20b9270), Quinoa Salad (Special) (\u20b9270); Tiffin Express 76: Veg Dum Biryani (\u20b9228), Veg Dum Biryani (Special) (\u20b9228), Veg Dum Biryani (Special) (\u20b9286)"
     },
     {
@@ -434,7 +434,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.8601,
+      "latency_seconds": 0.9522,
       "agent_message": "I couldn't find a safe match for 'biryani' in an open compatible restaurant."
     },
     {
@@ -450,7 +450,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 2.9636,
+      "latency_seconds": 3.5602,
       "agent_message": "I found these compatible options: Masala Junction 18: Idli Sambar (Large) (\u20b9272), Lemon Rice (\u20b9341), Medu Vada (Regular) (\u20b9341); Sweet House 6: Sprouts Chaat (\u20b9270), Sprouts Chaat (Combo) (\u20b9270), Sprouts Chaat (Special) (\u20b9270); Green Express 30: Quinoa Salad (\u20b9270), Sprouts Chaat (Large) (\u20b9270), Sprouts Chaat (\u20b9338)"
     },
     {
@@ -463,7 +463,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.8823,
+      "latency_seconds": 1.0826,
       "agent_message": "I couldn't find an open compatible restaurant."
     },
     {
@@ -474,7 +474,7 @@
       "failure_reasons": [],
       "tool_calls": [],
       "tool_call_count": 0,
-      "latency_seconds": 0.0324,
+      "latency_seconds": 0.0663,
       "agent_message": "What cuisine or dietary preference should I prioritize?"
     },
     {
@@ -487,7 +487,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.8137,
+      "latency_seconds": 1.0099,
       "agent_message": "I couldn't find a safe match for 'egg fried rice' in an open compatible restaurant."
     },
     {
@@ -529,7 +529,7 @@
         "get_menu"
       ],
       "tool_call_count": 28,
-      "latency_seconds": 19.7952,
+      "latency_seconds": 20.0826,
       "agent_message": "I couldn't find dishes matching those constraints. Would you like to relax the budget or spice level?"
     },
     {
@@ -545,7 +545,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 2.9962,
+      "latency_seconds": 3.0589,
       "agent_message": "I found these compatible options: Coastal Point 47: Peanut Chikki (Large) (\u20b9126), Peanut Chikki (Special) (\u20b9126), Peanut Chikki (\u20b9151); Masala Kitchen 17: Chole Bhature (Combo) (\u20b9228), Jeera Rice (\u20b9286), Chole Bhature (Special) (\u20b9286); Chaat Point 23: Peanut Chikki (Large) (\u20b9100), Peanut Chikki (Regular) (\u20b9100), Peanut Chikki (Regular) (\u20b9126)"
     },
     {
@@ -562,7 +562,7 @@
         "preview_order"
       ],
       "tool_call_count": 5,
-      "latency_seconds": 3.6699,
+      "latency_seconds": 3.5001,
       "agent_message": "Please confirm this order: Grill Darbar 108 total \u20b9456, 2 \u00d7 Hyderabadi Chicken Biryani, estimated ETA 27 minutes. Reply 'yes, place the order' to confirm."
     },
     {
@@ -578,7 +578,7 @@
         "get_menu"
       ],
       "tool_call_count": 4,
-      "latency_seconds": 2.8893,
+      "latency_seconds": 2.9989,
       "agent_message": "I found these compatible options: Chaat Hub 1: Lemon Rice (Regular) (\u20b9228), Lemon Rice (Combo) (\u20b9228), Idli Sambar (\u20b9286); Biryani Express 31: Fruit Custard (\u20b9124), Peanut Chikki (\u20b9124), Peanut Chikki (Special) (\u20b9124); Tadka Cafe 73: Jeera Rice (\u20b9272), Paneer Butter Masala (Large) (\u20b9272), Jeera Rice (Large) (\u20b9341)"
     },
     {
@@ -591,7 +591,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.9849,
+      "latency_seconds": 0.7649,
       "agent_message": "I couldn't find an open compatible restaurant."
     },
     {
@@ -602,7 +602,7 @@
       "failure_reasons": [],
       "tool_calls": [],
       "tool_call_count": 0,
-      "latency_seconds": 0.034,
+      "latency_seconds": 0.051,
       "agent_message": "What cuisine or dietary preference should I prioritize?"
     },
     {
@@ -615,7 +615,7 @@
         "search_restaurants"
       ],
       "tool_call_count": 1,
-      "latency_seconds": 0.7855,
+      "latency_seconds": 0.8523,
       "agent_message": "I couldn't find a safe match for 'egg fried rice' in an open compatible restaurant."
     }
   ]

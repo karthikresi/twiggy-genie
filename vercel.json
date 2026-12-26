@@ -1,0 +1,38 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "genie_web": {
+      "root": "frontend/"
+    },
+    "genie_api": {
+      "root": "./",
+      "entrypoint": "app.main:app"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "genie_api"
+      }
+    },
+    {
+      "source": "/mcp(.*)",
+      "destination": {
+        "service": "genie_api"
+      }
+    },
+    {
+      "source": "/health",
+      "destination": {
+        "service": "genie_api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "genie_web"
+      }
+    }
+  ]
+}

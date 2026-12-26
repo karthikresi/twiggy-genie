@@ -50,3 +50,17 @@ class AuthToken(Base):
     )
 
     user: Mapped["User"] = relationship(back_populates="tokens")
+
+
+class AgentConversationState(Base):
+    __tablename__ = "agent_conversation_states"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    last_dish_id: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    last_restaurant_id: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    pending_confirmation_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )

@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 import asyncio
+import os
 
 from fastapi import FastAPI
 
@@ -11,6 +12,7 @@ from app.models import commerce as commerce_models
 from app.services.dataset_importer import import_dataset
 from app.core.config import settings
 from app.services.order_simulator import advance_order_statuses
+from app.mcp.server import mcp
 
 
 async def _run_order_simulator():
@@ -25,24 +27,25 @@ async def _run_order_simulator():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        import_dataset(db)
-    finally:
-        db.close()
-    simulator = None
-    if settings.order_simulator_enabled:
-        simulator = asyncio.create_task(_run_order_simulator())
-    try:
-        yield
-    finally:
-        if simulator:
-            simulator.cancel()
-            try:
-                await simulator
-            except asyncio.CancelledError:
-                pass
+    async with mcp.session_manager.run():
+        Base.metadata.create_all(bind=engine)
+        db = SessionLocal()
+        try:
+            import_dataset(db)
+        finally:
+            db.close()
+        simulator = None
+        if settings.order_simulator_enabled and not os.getenv("VERCEL"):
+            simulator = asyncio.create_task(_run_order_simulator())
+        try:
+            yield
+        finally:
+            if simulator:
+                simulator.cancel()
+                try:
+                    await simulator
+                except asyncio.CancelledError:
+                    pass
 
 
 app = FastAPI(
@@ -68,3 +71,6 @@ finally:
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+app.mount("/", mcp.streamable_http_app())

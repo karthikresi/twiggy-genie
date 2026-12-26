@@ -120,9 +120,9 @@ ETA equals the maximum preparation time in the cart plus travel time. A default 
 
 ## Verification performed
 
-- 16 pytest cases passed across authentication, commerce, ETA filtering, replay protection, and MCP tool registration/error handling.
-- 40 supplied intents were run: 97.50% task success, 0.00% constraint violations, 3.40 average tool calls, and 2.5381s average latency. Estimated model/API cost was not measured.
+- 17 pytest cases passed across authentication, commerce, ETA filtering, replay protection, durable agent state, and MCP tool registration/error handling.
+- 40 supplied intents were run: 97.50% task success, 0.00% constraint violations, 3.40 average tool calls, and 2.7223s average latency. Estimated model/API cost was not measured.
 - All eight MCP tools passed a live authenticated Streamable HTTP flow; an invalid bearer token was rejected.
-- The source is published at https://github.com/karthikresi/twiggy-genie; the application is verified locally but has not been deployed as a live hosted service.
+- The source is published at https://github.com/karthikresi/twiggy-genie. Vercel Services configuration is in the repository; a Vercel account and persistent PostgreSQL `DATABASE_URL` are required for live deployment.
 - Live MCP Streamable HTTP search and menu calls returned real dataset records.
 - Live add → preview → explicit confirmation → placed order was verified on the running FastAPI/MCP servers.

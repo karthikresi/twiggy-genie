@@ -20,6 +20,7 @@ from app.services.commerce import (
     dietary_compatible,
     validate_dish_for_user,
 )
+from app.services.order_simulator import advance_order_statuses
 
 router = APIRouter(tags=["commerce"])
 
@@ -398,6 +399,8 @@ def track_order(
         raise HTTPException(status_code=404, detail="Order not found")
     if order.user_id != user.id:
         raise HTTPException(status_code=403, detail="Order belongs to another user")
+    advance_order_statuses(db)
+    db.refresh(order)
     return order_payload(db, order)
 
 

@@ -4,7 +4,7 @@
 - Task success rate: **97.50%**
 - Constraint violation rate: **0.00%**
 - Average tool calls per task: **3.40**
-- Average latency: **2.5381 seconds**
+- Average latency: **2.7223 seconds**
 - Estimated model/API cost: **Not measured**
 
 | ID | Success | Violation | Tool calls | Failure reason |
